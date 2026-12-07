@@ -1,0 +1,10 @@
+description = "Compare two Nextscope JSON reports: new findings, fixed findings, score delta"
+prompt = """
+Compare these Nextscope reports: {{args}}
+
+Run node skills/nextscope/scripts/nextscope.js diff <old.json> <new.json>
+(add --json for full records). Then summarize, in the user's language: the score
+before, after, and delta; every new finding with severity and location (these are
+regressions); every fixed finding; and whether a release gate at high would pass.
+Do not modify the project.
+"""

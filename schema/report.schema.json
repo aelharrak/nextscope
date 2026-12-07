@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.npmjs.com/package/nextscope/schema/report.schema.json",
+  "title": "Nextscope report",
+  "description": "Stable JSON report produced by nextscope. Additional properties are allowed so the report can grow without breaking consumers.",
+  "type": "object",
+  "required": [
+    "tool",
+    "version",
+    "schema_version",
+    "generated_at",
+    "target",
+    "summary",
+    "findings",
+    "limitations"
+  ],
+  "properties": {
+    "tool": { "const": "nextscope" },
+    "version": { "type": "string" },
+    "schema_version": { "type": "string" },
+    "generated_at": { "type": "string", "description": "ISO 8601 UTC timestamp." },
+    "target": { "$ref": "#/$defs/target" },
+    "summary": { "$ref": "#/$defs/summary" },
+    "checks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/check" }
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "tool_versions": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "merged_from": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Input report paths, present when produced by the merge command."
+    }
+  },
+  "$defs": {
+    "severity": {
+      "enum": ["critical", "high", "medium", "low", "info"]
+    },
+    "domain": {
+      "enum": [
+        "security",
+        "performance",
+        "architecture",
+        "clean_code",
+        "accessibility",
+        "seo",
+        "infrastructure"
+      ]
+    },
+    "target": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": { "enum": ["repo", "url", "both"] },
+        "repo": { "type": "string" },
+        "url": { "type": "string" },
+        "final_url": { "type": "string" },
+        "status": { "type": "integer", "minimum": 0 },
+        "next_version": { "type": ["string", "null"] },
+        "react_version": { "type": ["string", "null"] },
+        "router": { "type": ["string", "null"] },
+        "package_manager": { "type": ["string", "null"] },
+        "typescript": { "type": ["boolean", "null"] },
+        "next_detected": { "type": "boolean" },
+        "platform": { "type": "string" },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": ["critical", "high", "medium", "low", "info"],
+      "properties": {
+        "critical": { "type": "integer", "minimum": 0 },
+        "high": { "type": "integer", "minimum": 0 },
+        "medium": { "type": "integer", "minimum": 0 },
+        "low": { "type": "integer", "minimum": 0 },
+        "info": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "domainScore": {
+      "type": "object",
+      "required": ["label", "weight", "score", "assessed", "checks", "findings", "counts"],
+      "properties": {
+        "label": { "type": "string" },
+        "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+        "score": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+        "assessed": { "type": "boolean" },
+        "checks": { "type": "integer", "minimum": 0 },
+        "findings": { "type": "integer", "minimum": 0 },
+        "counts": { "$ref": "#/$defs/counts" }
+      }
+    },
+    "topAction": {
+      "type": "object",
+      "required": ["id", "severity", "title", "recommendation"],
+      "properties": {
+        "id": { "type": "string" },
+        "severity": { "$ref": "#/$defs/severity" },
+        "title": { "type": "string" },
+        "location": { "type": ["string", "null"] },
+        "recommendation": { "type": "string" },
+        "effort": { "type": "string" }
+      }
+    },
+    "baselineSummary": {
+      "type": "object",
+      "required": ["source", "new", "existing", "fixed", "score_delta"],
+      "properties": {
+        "source": { "type": "string" },
+        "new": { "type": "integer", "minimum": 0 },
+        "existing": { "type": "integer", "minimum": 0 },
+        "fixed": { "type": "integer", "minimum": 0 },
+        "score_delta": { "type": "number" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["score", "grade", "counts", "domains"],
+      "properties": {
+        "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "grade": { "enum": ["A", "B", "C", "D", "F"] },
+        "counts": { "$ref": "#/$defs/counts" },
+        "domains": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/domainScore" }
+        },
+        "assessed_weight": { "type": "number", "minimum": 0, "maximum": 1 },
+        "top_actions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/topAction" }
+        },
+        "baseline": { "$ref": "#/$defs/baselineSummary" }
+      }
+    },
+    "check": {
+      "type": "object",
+      "required": ["id", "domain", "status"],
+      "properties": {
+        "id": { "type": "string" },
+        "domain": { "$ref": "#/$defs/domain" },
+        "status": { "enum": ["pass", "fail", "warn", "skip", "info"] },
+        "detail": { "type": "string" }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["id", "domain", "severity", "title", "description"],
+      "properties": {
+        "id": { "type": "string" },
+        "domain": { "$ref": "#/$defs/domain" },
+        "severity": { "$ref": "#/$defs/severity" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "evidence": { "type": "string" },
+        "location": { "type": "string" },
+        "impact": { "type": "string" },
+        "recommendation": { "type": "string" },
+        "fix_example": { "type": "string" },
+        "effort": { "type": "string" },
+        "confidence": { "enum": ["confirmed", "likely", "needs-review"] },
+        "source": { "type": "string" },
+        "rule_id": { "type": "string", "minLength": 1 },
+        "fingerprint": { "type": "string", "minLength": 1 },
+        "baseline": { "enum": ["new", "existing"] }
+      }
+    }
+  }
+}

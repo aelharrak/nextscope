@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+  <title id="title">How Nextscope works</title>
+  <desc id="desc">A repository and a deployed URL are scanned by a static scanner and a passive URL scanner. Both evidence sets are merged, deduplicated, scored, and rendered as JSON, Markdown, and HTML reports.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D1B26"/>
+      <stop offset="1" stop-color="#142B3A"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0E7C75"/>
+      <stop offset="1" stop-color="#B8F25C"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#B8F25C"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="660" fill="url(#bg)"/>
+
+  <text x="60" y="72" fill="#F2F5F7" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="700">How Nextscope works</text>
+  <text x="60" y="106" fill="#9FB3C0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18">Two evidence sources, one read-only report.</text>
+  <line x1="60" y1="132" x2="1140" y2="132" stroke="#24404F" stroke-width="1"/>
+
+  <!-- Inputs -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="176" width="250" height="120" rx="16" fill="#142B3A" stroke="#2B4C5E"/>
+    <rect x="60" y="360" width="250" height="120" rx="16" fill="#142B3A" stroke="#2B4C5E"/>
+  </g>
+  <circle cx="96" cy="214" r="13" fill="#0E7C75"/>
+  <path d="M90 214l4 4 8-9" fill="none" stroke="#F2F5F7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="122" y="222" fill="#F2F5F7" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Repository</text>
+  <text x="122" y="252" fill="#9FB3C0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16">source · config</text>
+  <text x="122" y="276" fill="#9FB3C0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16">dependencies · CI</text>
+
+  <circle cx="96" cy="398" r="13" fill="#0E7C75"/>
+  <path d="M96 391v9m-6 5h12" fill="none" stroke="#F2F5F7" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="122" y="406" fill="#F2F5F7" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Deployed URL</text>
+  <text x="122" y="436" fill="#9FB3C0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16">headers · cookies</text>
+  <text x="122" y="460" fill="#9FB3C0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16">HTML · timing</text>
+
+  <!-- Scanners -->
+  <g filter="url(#shadow)">
+    <rect x="400" y="176" width="250" height="120" rx="16" fill="#142B3A" stroke="#2B4C5E"/>
+    <rect x="400" y="360" width="250" height="120" rx="16" fill="#142B3A" stroke="#2B4C5E"/>
+  </g>
+  <text x="428" y="222" fill="#F2F5F7" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Static scanner</text>
+  <text x="428" y="252" fill="#9FB3C0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16">white-box evidence</text>
+  <rect x="428" y="266" width="104" height="26" rx="13" fill="#0E7C75" fill-opacity="0.22" stroke="#0E7C75"/>
+  <text x="444" y="284" fill="#B8F25C" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">RepoScanner</text>
+
+  <text x="428" y="406" fill="#F2F5F7" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Passive URL scanner</text>
+  <text x="428" y="436" fill="#9FB3C0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16">black-box evidence</text>
+  <rect x="428" y="450" width="128" height="26" rx="13" fill="#0E7C75" fill-opacity="0.22" stroke="#0E7C75"/>
+  <text x="444" y="468" fill="#B8F25C" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">UrlScanner</text>
+
+  <!-- Input arrows -->
+  <path d="M310 236H382" fill="none" stroke="#B8F25C" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M310 420H382" fill="none" stroke="#B8F25C" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Merge arrows -->
+  <path d="M650 236H696V330H722" fill="none" stroke="#B8F25C" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M650 420H696V330H722" fill="none" stroke="#B8F25C" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Merge -->
+  <g filter="url(#shadow)">
+    <rect x="740" y="270" width="220" height="120" rx="16" fill="#0E7C75" fill-opacity="0.16" stroke="#0E7C75"/>
+  </g>
+  <text x="768" y="316" fill="#F2F5F7" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Merge + score</text>
+  <text x="768" y="346" fill="#9FB3C0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15">dedupe · severity · coverage</text>
+  <text x="768" y="370" fill="#9FB3C0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15">weighted domains · confidence</text>
+
+  <!-- Output arrows -->
+  <path d="M960 330H992V213H1018" fill="none" stroke="#B8F25C" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M960 330H1018" fill="none" stroke="#B8F25C" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M960 330H992V447H1018" fill="none" stroke="#B8F25C" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Outputs -->
+  <g filter="url(#shadow)">
+    <rect x="1020" y="178" width="140" height="70" rx="14" fill="#142B3A" stroke="#2B4C5E"/>
+    <rect x="1020" y="295" width="140" height="70" rx="14" fill="#142B3A" stroke="#2B4C5E"/>
+    <rect x="1020" y="412" width="140" height="70" rx="14" fill="#142B3A" stroke="#2B4C5E"/>
+  </g>
+  <text x="1042" y="208" fill="#B8F25C" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">JSON</text>
+  <text x="1042" y="230" fill="#9FB3C0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">machine-readable</text>
+  <text x="1042" y="325" fill="#B8F25C" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Markdown</text>
+  <text x="1042" y="347" fill="#9FB3C0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">summary</text>
+  <text x="1042" y="442" fill="#B8F25C" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">HTML</text>
+  <text x="1042" y="464" fill="#9FB3C0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">dashboard</text>
+
+  <!-- Safety strip -->
+  <rect x="60" y="540" width="1100" height="64" rx="14" fill="#0E7C75" fill-opacity="0.12" stroke="#24404F"/>
+  <text x="84" y="579" fill="#B8F25C" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Read-only by design</text>
+  <text x="260" y="579" fill="#9FB3C0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16">No source edits · No exploits · No credential stuffing · Findings explain, never auto-apply.</text>
+
+  <text x="1140" y="636" fill="#5F7887" text-anchor="end" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">nextscope</text>
+</svg>

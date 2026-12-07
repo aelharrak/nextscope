@@ -1,0 +1,6 @@
+interface:
+  display_name: "Nextscope"
+  short_description: "Audit Next.js apps for performance, security, architecture, clean code, SEO, and accessibility."
+  icon_small: "./assets/nextscope-composer-icon.svg"
+  icon_large: "./assets/nextscope-logo.png"
+  default_prompt: "Audit this Next.js application and produce an evidence-based report with prioritized fixes."

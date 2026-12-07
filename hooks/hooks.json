@@ -1,0 +1,17 @@
+{
+  "description": "Opt-in: set NEXTSCOPE_AUTOSCAN=1 to re-scan after edits to next.config, middleware/proxy, Dockerfile, or .env files.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/post-edit-scan.js\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

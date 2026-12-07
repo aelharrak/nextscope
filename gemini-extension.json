@@ -1,0 +1,15 @@
+{
+  "name": "nextscope",
+  "version": "1.0.0",
+  "description": "Audit extension for production Next.js applications: performance, security, architecture, clean code, SEO, accessibility, dependencies, and deployment readiness. Audits are read-only; the fix, upgrade, and fingerprint-hardening skills change code only after approval.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "nextscope": {
+      "command": "node",
+      "args": [
+        "${extensionPath}${/}mcp${/}server.js"
+      ],
+      "cwd": "${extensionPath}"
+    }
+  }
+}
