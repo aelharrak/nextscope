@@ -275,7 +275,7 @@ The JSON report is stable and designed for CI:
 ```json
 {
   "tool": "nextray",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "target": { "mode": "repo", "repo": "/app" },
   "summary": {
     "score": 82,

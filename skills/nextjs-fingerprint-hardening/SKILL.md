@@ -3,7 +3,7 @@ name: nextjs-fingerprint-hardening
 description: Audit and reduce publicly exposed Next.js technology fingerprints behind Nginx or another reverse proxy without breaking routing, hydration, React Server Components, image optimization, caching, or deployment behavior. Use when asked to harden, conceal, reduce, or assess Next.js framework disclosure.
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   author: Nextray contributors
 ---
 

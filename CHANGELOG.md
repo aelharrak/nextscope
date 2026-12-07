@@ -4,15 +4,7 @@ All notable changes to Nextray are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [1.0.1] - 2026-12-07
-
-### Fixed
-
-- Dashboard screenshots show the Nextray name.
-- All manifests, skills and `nextray --version` report 1.0.1 (the npm 1.0.1
-  tarball still reports 1.0.0 internally).
-
-## [1.0.0] - 2026-12-07
+## [1.0.2] - 2026-12-07
 
 First public release.
 
