@@ -1,0 +1,7 @@
+interface:
+  display_name: "Nextray"
+  short_description: "Audit Next.js apps for performance, security, architecture, clean code, SEO, and accessibility."
+  brand_color: "#0E7C75"
+  default_prompt: "Audit this Next.js application and produce an evidence-based report with prioritized fixes."
+policy:
+  allow_implicit_invocation: true

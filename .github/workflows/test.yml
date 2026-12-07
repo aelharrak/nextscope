@@ -1,0 +1,62 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["18", "20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Syntax check
+        run: |
+          node --check skills/nextray/scripts/nextray-core.js
+          node --check skills/nextray/scripts/nextray.js
+          node --check bin/nextray.js
+          node --check scripts/package_plugins.js
+          node --check mcp/server.js
+          node --check hooks/post-edit-scan.js
+      - name: Validate plugin manifests
+        run: |
+          node -e '
+          const fs = require("node:fs");
+          for (const path of [
+              ".claude-plugin/plugin.json",
+              ".claude-plugin/marketplace.json",
+              ".codex-plugin/plugin.json",
+              ".agents/plugins/marketplace.json",
+              "gemini-extension.json",
+              ".mcp.json",
+              "hooks/hooks.json",
+          ]) {
+              JSON.parse(fs.readFileSync(path, "utf8"));
+              console.log("ok", path);
+          }'
+      - name: Unit tests
+        run: node --test tests/nextray.test.js
+      - name: Smoke test on the vulnerable fixture
+        run: |
+          node skills/nextray/scripts/nextray.js repo tests/fixtures/vulnerable-app \
+            --out /tmp/nextray-fixture --format json,md,html,sarif --quiet
+          test -s /tmp/nextray-fixture.json
+          test -s /tmp/nextray-fixture.md
+          test -s /tmp/nextray-fixture.html
+          test -s /tmp/nextray-fixture.sarif
+      - name: Build host packages
+        run: |
+          node scripts/package_plugins.js --out /tmp/nextray-dist
+          test -s /tmp/nextray-dist/nextray-claude.zip
+          test -s /tmp/nextray-dist/nextray-codex.zip
+          test -s /tmp/nextray-dist/nextray-gemini.zip

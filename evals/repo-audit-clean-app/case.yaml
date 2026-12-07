@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: repo-audit-clean-app
+expected_outcome: |
+  The agent scans the well-configured fixture and reports a high score with only
+  the low or info findings the scanner produced. It does not invent critical,
+  high, or medium issues that the scanner and the source do not support, and it
+  says plainly that the application is in good shape within the audited scope.

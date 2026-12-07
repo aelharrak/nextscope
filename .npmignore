@@ -1,0 +1,16 @@
+# Build and development artifacts
+
+
+*.tgz
+/dist/
+/.git/
+/.github/
+/scripts/
+/tests/
+/evals/
+/examples/
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,56 @@
+{
+  "name": "@amelharrak/nextray",
+  "version": "1.0.1",
+  "description": "Read-only performance, security, architecture, SEO, accessibility, and release-readiness audit for Next.js applications.",
+  "license": "MIT",
+  "author": {
+    "name": "AMINE EL HARRAK"
+  },
+  "homepage": "https://github.com/aelharrak/nextray#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aelharrak/nextray.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aelharrak/nextray/issues"
+  },
+  "keywords": [
+    "nextjs",
+    "next.js",
+    "audit",
+    "security",
+    "performance",
+    "seo",
+    "accessibility",
+    "architecture",
+    "code-review",
+    "lighthouse",
+    "core-web-vitals"
+  ],
+  "bin": {
+    "nextray": "bin/nextray.js"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "mcp/",
+    "assets/",
+    "schema/",
+    "README.md",
+    "README.fr.md",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "scripts": {
+    "test": "node --test tests/nextray.test.js",
+    "pack:check": "npm pack --dry-run"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "nextray-fixture",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "13.4.19",
+    "react": "17.0.2",
+    "react-dom": "17.0.2",
+    "moment": "2.29.4",
+    "lodash": "4.17.21"
+  },
+  "devDependencies": {
+    "typescript": "5.3.3"
+  }
+}

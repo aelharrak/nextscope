@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" role="img" aria-labelledby="title desc">
+  <title id="title">Nextray weighted scoring</title>
+  <desc id="desc">Domain weights: Security 25 percent, Performance 20, Architecture 15, Clean code 15, Accessibility 10, SEO 10, Infrastructure 5. Only assessed domains count toward the overall grade.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D1B26"/>
+      <stop offset="1" stop-color="#142B3A"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0E7C75"/>
+      <stop offset="1" stop-color="#B8F25C"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#B8F25C" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="1100" height="620" fill="url(#bg)"/>
+
+  <text x="60" y="72" fill="#F2F5F7" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="700">Weighted scoring</text>
+  <text x="60" y="106" fill="#9FB3C0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18">Only domains that were actually assessed count toward the score.</text>
+  <line x1="60" y1="132" x2="1040" y2="132" stroke="#24404F" stroke-width="1"/>
+
+  <!-- Rows -->
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="60" y="189" fill="#F2F5F7" font-size="20" font-weight="600">Security</text>
+    <rect x="320" y="172" width="500" height="20" rx="10" fill="#142B3A"/>
+    <rect x="320" y="172" width="500" height="20" rx="10" fill="url(#bar)" filter="url(#glow)"/>
+    <text x="848" y="189" fill="#B8F25C" font-size="18" font-weight="700">25%</text>
+
+    <text x="60" y="243" fill="#F2F5F7" font-size="20" font-weight="600">Performance</text>
+    <rect x="320" y="226" width="500" height="20" rx="10" fill="#142B3A"/>
+    <rect x="320" y="226" width="400" height="20" rx="10" fill="url(#bar)"/>
+    <text x="848" y="243" fill="#F2F5F7" font-size="18" font-weight="700">20%</text>
+
+    <text x="60" y="297" fill="#F2F5F7" font-size="20" font-weight="600">Architecture</text>
+    <rect x="320" y="280" width="500" height="20" rx="10" fill="#142B3A"/>
+    <rect x="320" y="280" width="300" height="20" rx="10" fill="url(#bar)"/>
+    <text x="848" y="297" fill="#F2F5F7" font-size="18" font-weight="700">15%</text>
+
+    <text x="60" y="351" fill="#F2F5F7" font-size="20" font-weight="600">Clean code</text>
+    <rect x="320" y="334" width="500" height="20" rx="10" fill="#142B3A"/>
+    <rect x="320" y="334" width="300" height="20" rx="10" fill="url(#bar)"/>
+    <text x="848" y="351" fill="#F2F5F7" font-size="18" font-weight="700">15%</text>
+
+    <text x="60" y="405" fill="#F2F5F7" font-size="20" font-weight="600">Accessibility</text>
+    <rect x="320" y="388" width="500" height="20" rx="10" fill="#142B3A"/>
+    <rect x="320" y="388" width="200" height="20" rx="10" fill="url(#bar)"/>
+    <text x="848" y="405" fill="#F2F5F7" font-size="18" font-weight="700">10%</text>
+
+    <text x="60" y="459" fill="#F2F5F7" font-size="20" font-weight="600">SEO</text>
+    <rect x="320" y="442" width="500" height="20" rx="10" fill="#142B3A"/>
+    <rect x="320" y="442" width="200" height="20" rx="10" fill="url(#bar)"/>
+    <text x="848" y="459" fill="#F2F5F7" font-size="18" font-weight="700">10%</text>
+
+    <text x="60" y="513" fill="#F2F5F7" font-size="20" font-weight="600">Infrastructure</text>
+    <rect x="320" y="496" width="500" height="20" rx="10" fill="#142B3A"/>
+    <rect x="320" y="496" width="100" height="20" rx="10" fill="url(#bar)"/>
+    <text x="848" y="513" fill="#F2F5F7" font-size="18" font-weight="700">5%</text>
+  </g>
+
+  <!-- Grade scale -->
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="60" y="578" fill="#9FB3C0" font-size="16" font-weight="600">Overall grade</text>
+
+    <rect x="320" y="556" width="70" height="30" rx="15" fill="#B8F25C"/>
+    <text x="355" y="577" fill="#0D1B26" font-size="16" font-weight="700" text-anchor="middle">A ≥90</text>
+
+    <rect x="402" y="556" width="70" height="30" rx="15" fill="#7FD8A0"/>
+    <text x="437" y="577" fill="#0D1B26" font-size="16" font-weight="700" text-anchor="middle">B ≥80</text>
+
+    <rect x="484" y="556" width="70" height="30" rx="15" fill="#F2C94C"/>
+    <text x="519" y="577" fill="#0D1B26" font-size="16" font-weight="700" text-anchor="middle">C ≥70</text>
+
+    <rect x="566" y="556" width="70" height="30" rx="15" fill="#F2994A"/>
+    <text x="601" y="577" fill="#0D1B26" font-size="16" font-weight="700" text-anchor="middle">D ≥60</text>
+
+    <rect x="648" y="556" width="70" height="30" rx="15" fill="#EB5757"/>
+    <text x="683" y="577" fill="#FFFFFF" font-size="16" font-weight="700" text-anchor="middle">F &lt;60</text>
+
+    <text x="748" y="577" fill="#5F7887" font-size="14">coverage-adjusted</text>
+  </g>
+</svg>

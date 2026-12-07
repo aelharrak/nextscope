@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "nextray",
+  "description": "Evidence-based, read-only audits for production Next.js applications.",
+  "owner": {
+    "name": "AMINE EL HARRAK"
+  },
+  "plugins": [
+    {
+      "name": "nextray",
+      "description": "Audit a Next.js repository, a deployed URL, or both. Get severity-ranked findings, weighted scores, and fix-ready recommendations in JSON, Markdown, and HTML.",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}

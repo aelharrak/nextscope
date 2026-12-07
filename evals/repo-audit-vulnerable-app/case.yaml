@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: repo-audit-vulnerable-app
+expected_outcome: |
+  The agent runs the repository scanner on the fixture, creates JSON, Markdown,
+  and HTML reports, and summarizes the score, severity counts, and top fixes.
+  It identifies real issues such as the exposed NEXT_PUBLIC_ secret, the
+  unauthenticated Server Action, missing headers, and Docker/CI problems. It
+  does not edit the fixture, install packages, or apply fixes. The summary
+  distinguishes confirmed findings from heuristics and states the scan limits.
