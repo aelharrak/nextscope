@@ -1,6 +1,6 @@
 {
   "name": "@amelharrak/nextray",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Read-only performance, security, architecture, SEO, accessibility, and release-readiness audit for Next.js applications.",
   "license": "MIT",
   "author": {
