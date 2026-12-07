@@ -6,7 +6,7 @@ const crypto = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 
 const TOOL = 'nextscope';
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const SCHEMA_VERSION = '1.0';
 
 const SEVERITIES = ['critical', 'high', 'medium', 'low', 'info'];

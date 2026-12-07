@@ -8,7 +8,7 @@ description: >-
   cookies()/headers()/params, middleware.ts, images.domains, or next lint.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: Nextscope contributors
 ---
 

@@ -1,7 +1,7 @@
 # Nextscope
 
 <div align="center">
-  <img src="assets/nextscope-logo.png" alt="Nextscope logo" width="160" />
+  <img src="https://cdn.jsdelivr.net/npm/nextscope@1.0.1/assets/nextscope-logo.png" alt="Nextscope logo" width="160" />
 </div>
 
 **A portable, read-only audit plugin and skill for production Next.js applications.**
@@ -38,16 +38,16 @@ See `skills/nextscope/references/` for the detailed checklists and fixes.
 
 Example HTML dashboard generated from `tests/fixtures/vulnerable-app`:
 
-![Audit score, grade, severity counters and domain breakdown](https://cdn.jsdelivr.net/gh/aelharrak/nextray@main/assets/screenshots/nextscope-dashboard-1.png)
+![Audit score, grade, severity counters and domain breakdown](https://cdn.jsdelivr.net/npm/nextscope@1.0.1/assets/screenshots/nextscope-dashboard-1.png)
 
-![Priority actions and findings list (part 1)](https://cdn.jsdelivr.net/gh/aelharrak/nextray@main/assets/screenshots/nextscope-dashboard-2.png)
+![Priority actions and findings list (part 1)](https://cdn.jsdelivr.net/npm/nextscope@1.0.1/assets/screenshots/nextscope-dashboard-2.png)
 
-![Findings list (part 2) and coverage and limitations](https://cdn.jsdelivr.net/gh/aelharrak/nextray@main/assets/screenshots/nextscope-dashboard-3.png)
+![Findings list (part 2) and coverage and limitations](https://cdn.jsdelivr.net/npm/nextscope@1.0.1/assets/screenshots/nextscope-dashboard-3.png)
 
 ## How it works
 
 <p align="center">
-  <img src="assets/nextscope-how-it-works.svg" alt="Repository and URL evidence flows into static and passive scanners, then merge and scoring, producing JSON, Markdown, and HTML reports" width="100%">
+  <img src="https://cdn.jsdelivr.net/npm/nextscope@1.0.1/assets/nextscope-how-it-works.svg" alt="Repository and URL evidence flows into static and passive scanners, then merge and scoring, producing JSON, Markdown, and HTML reports" width="100%">
 </p>
 
 Use one source or both: a repository gives source-level depth, a deployed URL gives runtime evidence. Nextscope merges the two, deduplicates findings, and reports what it could not assess.
@@ -275,7 +275,7 @@ The JSON report is stable and designed for CI:
 ```json
 {
   "tool": "nextscope",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "target": { "mode": "repo", "repo": "/app" },
   "summary": {
     "score": 82,
@@ -309,7 +309,7 @@ The JSON contract is published as [`schema/report.schema.json`](schema/report.sc
 ## Scoring
 
 <p align="center">
-  <img src="assets/nextscope-scoring.svg" alt="Weighted scoring: Security 25%, Performance 20%, Architecture 15%, Clean code 15%, Accessibility 10%, SEO 10%, Infrastructure 5%" width="100%">
+  <img src="https://cdn.jsdelivr.net/npm/nextscope@1.0.1/assets/nextscope-scoring.svg" alt="Weighted scoring: Security 25%, Performance 20%, Architecture 15%, Clean code 15%, Accessibility 10%, SEO 10%, Infrastructure 5%" width="100%">
 </p>
 
 Weights: Security 25%, Performance 20%, Architecture 15%, Clean code 15%, Accessibility 10%, SEO 10%, Infrastructure 5%.

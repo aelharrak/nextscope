@@ -8,7 +8,7 @@ description: >-
   Never runs without an existing report and explicit approval for each change.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: Nextscope contributors
 ---
 

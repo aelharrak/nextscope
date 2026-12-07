@@ -1,7 +1,7 @@
 # Nextscope
 
 <div align="center">
-  <img src="assets/nextscope-logo.png" alt="Logo Nextscope" width="160" />
+  <img src="https://cdn.jsdelivr.net/npm/nextscope@1.0.1/assets/nextscope-logo.png" alt="Logo Nextscope" width="160" />
 </div>
 
 **Un plugin et skill d'audit portable et en lecture seule pour les applications Next.js en production.**
@@ -38,16 +38,16 @@ Voir `skills/nextscope/references/` pour les checklists détaillées et les corr
 
 Exemple de tableau de bord HTML généré à partir de `tests/fixtures/vulnerable-app` :
 
-![Score, grade, compteurs de sévérité et répartition par domaine](https://cdn.jsdelivr.net/gh/aelharrak/nextray@main/assets/screenshots/nextscope-dashboard-1.png)
+![Score, grade, compteurs de sévérité et répartition par domaine](https://cdn.jsdelivr.net/npm/nextscope@1.0.1/assets/screenshots/nextscope-dashboard-1.png)
 
-![Actions prioritaires et début de la liste des constats](https://cdn.jsdelivr.net/gh/aelharrak/nextray@main/assets/screenshots/nextscope-dashboard-2.png)
+![Actions prioritaires et début de la liste des constats](https://cdn.jsdelivr.net/npm/nextscope@1.0.1/assets/screenshots/nextscope-dashboard-2.png)
 
-![Suite des constats et couverture &amp; limitations](https://cdn.jsdelivr.net/gh/aelharrak/nextray@main/assets/screenshots/nextscope-dashboard-3.png)
+![Suite des constats et couverture &amp; limitations](https://cdn.jsdelivr.net/npm/nextscope@1.0.1/assets/screenshots/nextscope-dashboard-3.png)
 
 ## Comment ça marche
 
 <p align="center">
-  <img src="assets/nextscope-how-it-works.svg" alt="Les preuves du dépôt et de l'URL alimentent les scanners statique et passif, puis la fusion et la notation, pour produire des rapports JSON, Markdown et HTML" width="100%">
+  <img src="https://cdn.jsdelivr.net/npm/nextscope@1.0.1/assets/nextscope-how-it-works.svg" alt="Les preuves du dépôt et de l'URL alimentent les scanners statique et passif, puis la fusion et la notation, pour produire des rapports JSON, Markdown et HTML" width="100%">
 </p>
 
 Utilisez une source ou les deux : le dépôt apporte la profondeur au niveau du code, l'URL déployée apporte les preuves d'exécution. Nextscope fusionne les deux, déduplique les constats et signale ce qu'il n'a pas pu évaluer.
@@ -277,7 +277,7 @@ Le JSON est stable et pensé pour la CI :
 ```json
 {
   "tool": "nextscope",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "target": { "mode": "repo", "repo": "/app" },
   "summary": {
     "score": 82,
@@ -311,7 +311,7 @@ Le contrat JSON est publié dans [`schema/report.schema.json`](schema/report.sch
 ## Notation
 
 <p align="center">
-  <img src="assets/nextscope-scoring.svg" alt="Notation pondérée : Sécurité 25 %, Performance 20 %, Architecture 15 %, Qualité de code 15 %, Accessibilité 10 %, SEO 10 %, Infrastructure 5 %" width="100%">
+  <img src="https://cdn.jsdelivr.net/npm/nextscope@1.0.1/assets/nextscope-scoring.svg" alt="Notation pondérée : Sécurité 25 %, Performance 20 %, Architecture 15 %, Qualité de code 15 %, Accessibilité 10 %, SEO 10 %, Infrastructure 5 %" width="100%">
 </p>
 
 Poids : Sécurité 25 %, Performance 20 %, Architecture 15 %, Qualité de code 15 %, Accessibilité 10 %, SEO 10 %, Infrastructure 5 %.

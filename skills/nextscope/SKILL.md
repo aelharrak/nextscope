@@ -11,7 +11,7 @@ description: >-
   modifying the project unless the user explicitly approves.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: Nextscope contributors
 ---
 
@@ -143,7 +143,7 @@ The generator writes a JSON report with this shape:
 ```json
 {
   "tool": "nextscope",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "target": { "mode": "repo", "repo": "/path/to/app" },
   "generated_at": "2026-01-01T00:00:00Z",
   "summary": {
