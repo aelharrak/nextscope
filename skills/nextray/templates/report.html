@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #12202b;
+    --muted: #5d6b78;
+    --line: #dce3e8;
+    --paper: #ffffff;
+    --canvas: #f2f5f7;
+    --navy: #0d1b26;
+    --navy-2: #142b3a;
+    --teal: #0e7c75;
+    --lime: #b8f25c;
+    --critical: #c62828;
+    --high: #d96b00;
+    --medium: #b58a00;
+    --low: #2e6f9e;
+    --info: #66727c;
+    --shadow: 0 12px 34px rgba(16, 35, 48, .09);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px 64px; }
+  .topbar {
+    background: var(--navy);
+    color: #eaf2f6;
+    border-bottom: 3px solid var(--lime);
+  }
+  .topbar .wrap { padding-top: 18px; padding-bottom: 18px; display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; }
+  .brand-mark { width: 30px; height: 30px; border: 2px solid var(--lime); border-radius: 9px; display: grid; place-items: center; color: var(--lime); font-size: .9rem; }
+  .target { color: #a9bdc9; font-size: .82rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+  .hero {
+    margin-top: 28px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 70%, #1b4754 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 30px;
+    align-items: center;
+  }
+  .ring {
+    width: 184px; height: 184px; border-radius: 50%;
+    background: conic-gradient(var(--ring-color) calc(var(--score) * 1%), rgba(255,255,255,.13) 0);
+    display: grid; place-items: center;
+    margin: 0 auto;
+  }
+  .ring-inner {
+    width: 146px; height: 146px; border-radius: 50%; background: var(--navy);
+    display: grid; place-items: center; align-content: center; text-align: center;
+  }
+  .ring-inner strong { font-size: 3.2rem; line-height: 1; letter-spacing: -.05em; }
+  .ring-inner span { color: #9fb4c1; font-size: .78rem; }
+  .hero h1 { margin: 0 0 4px; font-size: clamp(1.35rem, 2.5vw, 2.1rem); letter-spacing: -.03em; }
+  .hero p { margin: 0; color: #b9ccd7; max-width: 680px; }
+  .hero-meta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .chip {
+    border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06);
+    color: #dce9ef; border-radius: 999px; padding: 5px 11px; font-size: .74rem;
+  }
+  .chip strong { color: var(--lime); }
+  .counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+  .count { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 10px 12px; }
+  .count b { display: block; font-size: 1.35rem; line-height: 1.2; }
+  .count span { color: #a9bdc9; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; }
+  .count.critical b { color: #ff8d8d; } .count.high b { color: #ffb35c; } .count.medium b { color: #ffe07a; } .count.low b { color: #8fc5ec; } .count.info b { color: #b9c7d0; }
+  .section { margin-top: 30px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+  .section-head h2 { margin: 0; font-size: 1.06rem; letter-spacing: -.01em; }
+  .section-head span { color: var(--muted); font-size: .78rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .domain {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px;
+    box-shadow: 0 3px 12px rgba(16,35,48,.04);
+  }
+  .domain-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .domain-name { font-weight: 700; font-size: .82rem; }
+  .domain-score { font-weight: 800; font-size: 1.1rem; letter-spacing: -.02em; }
+  .domain.na .domain-score { color: var(--muted); font-size: .85rem; }
+  .bar { height: 7px; background: #e9eef2; border-radius: 99px; overflow: hidden; margin-top: 10px; }
+  .bar i { display: block; height: 100%; border-radius: 99px; background: var(--teal); }
+  .domain small { display: block; color: var(--muted); margin-top: 7px; font-size: .68rem; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px;
+    box-shadow: 0 3px 12px rgba(16,35,48,.04);
+  }
+  .toolbar input, .toolbar select {
+    border: 1px solid var(--line); background: #fbfcfd; color: var(--ink);
+    border-radius: 9px; padding: 8px 10px; font: inherit; font-size: .82rem; min-width: 150px;
+  }
+  .toolbar input { flex: 1 1 220px; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filter {
+    border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 999px;
+    padding: 6px 10px; font: inherit; font-size: .72rem; cursor: pointer;
+  }
+  .filter.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .finding-list { display: grid; gap: 12px; }
+  .finding {
+    background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--info);
+    border-radius: 14px; padding: 16px 18px; box-shadow: 0 3px 12px rgba(16,35,48,.04);
+  }
+  .finding.critical { border-left-color: var(--critical); }
+  .finding.high { border-left-color: var(--high); }
+  .finding.medium { border-left-color: var(--medium); }
+  .finding.low { border-left-color: var(--low); }
+  .finding.info { border-left-color: var(--info); }
+  .finding h3 { margin: 6px 0 4px; font-size: .98rem; letter-spacing: -.01em; }
+  .finding-meta { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: .72rem; align-items: center; }
+  .badge { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+  .badge.critical { background: #fde7e7; color: var(--critical); }
+  .badge.high { background: #fff0df; color: var(--high); }
+  .badge.medium { background: #fff8d8; color: #7a5c00; }
+  .badge.low { background: #e6f2fb; color: var(--low); }
+  .badge.info { background: #eef1f3; color: var(--info); }
+  .id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .7rem; color: var(--muted); }
+  .finding p { margin: 10px 0 0; font-size: .86rem; color: #354652; }
+  .finding details { margin-top: 10px; }
+  .finding summary { cursor: pointer; color: var(--teal); font-size: .78rem; font-weight: 700; }
+  .evidence {
+    margin: 10px 0 0; background: #0f1d27; color: #d8e8ef; border-radius: 10px; padding: 11px 13px;
+    overflow: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .72rem; white-space: pre-wrap;
+  }
+  .kv { display: grid; grid-template-columns: 90px 1fr; gap: 5px 12px; margin-top: 10px; font-size: .8rem; }
+  .kv dt { color: var(--muted); font-weight: 700; }
+  .kv dd { margin: 0; color: #354652; }
+  .empty { background: #fff; border: 1px dashed var(--line); border-radius: 14px; padding: 24px; color: var(--muted); text-align: center; }
+  .coverage { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: 0 3px 12px rgba(16,35,48,.04); }
+  .coverage ul { margin: 8px 0 0; padding-left: 20px; color: #354652; font-size: .82rem; }
+  .coverage li { margin: 5px 0; }
+  .limit-group { margin: 14px 0 0; }
+  .limit-group:first-child { margin-top: 0; }
+  .limit-cat { display: inline-flex; align-items: center; gap: 6px; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; padding: 3px 9px; border-radius: 999px; color: #fff; margin-bottom: 7px; }
+  .limit-list { list-style: none; margin: 0; padding: 0; color: #354652; font-size: .82rem; }
+  .limit-list li { margin: 4px 0; padding-left: 16px; text-indent: -16px; }
+  .limit-list li::before { content: "–"; color: var(--muted); font-weight: 700; }
+  .limit-none { color: var(--muted); font-size: .82rem; text-align: center; padding: 16px 0; }
+  .footer { color: var(--muted); font-size: .74rem; margin-top: 30px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .actions { display: grid; gap: 8px; }
+  .action { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font-size: .82rem; }
+  .action b { color: var(--critical); }
+  .action.high b { color: var(--high); }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding: 22px; }
+    .ring { width: 150px; height: 150px; }
+    .ring-inner { width: 118px; height: 118px; }
+    .ring-inner strong { font-size: 2.5rem; }
+    .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media print {
+    body { background: #fff; }
+    .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .toolbar, .filters, .filter { display: none !important; }
+    .finding details { display: block; }
+    .finding { break-inside: avoid; box-shadow: none; }
+    .hero { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const report = __REPORT_DATA__;
+const severityOrder = ["critical", "high", "medium", "low", "info"];
+const state = { severity: "all", domain: "all", q: "" };
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+function scoreColor(score) {
+  if (score >= 90) return "#b8f25c";
+  if (score >= 80) return "#7bd9c8";
+  if (score >= 70) return "#f1d36a";
+  if (score >= 60) return "#f0a35e";
+  return "#ef7b7b";
+}
+function domainColor(score) {
+  if (score >= 90) return "#0e7c75";
+  if (score >= 80) return "#2f8f86";
+  if (score >= 70) return "#b58a00";
+  if (score >= 60) return "#d96b00";
+  return "#c62828";
+}
+function topActions() {
+  const actions = (report.summary && report.summary.top_actions) || [];
+  if (!actions.length) return "";
+  return `<section class="section"><div class="section-head"><h2>Priority actions</h2><span>Fix critical and high findings first</span></div><div class="actions">${actions.map((a, i) => `<div class="action ${esc(a.severity)}"><b>${i + 1}. [${esc(a.id)}]</b> ${esc(a.title)} — ${esc(a.recommendation || "")}</div>`).join("")}</div></section>`;
+}
+
+const LIMIT_CATS = [
+  { id: 'network', label: 'Network / URL', color: '#2563eb', keywords: ['url', 'black-box', 'réseau', 'fetch', 'root document', 'crawling', 'timing', 'content-type', 'html parsing', 'well-known', 'probe'] },
+  { id: 'deps', label: 'Dependencies', color: '#7c3aed', keywords: ['dépendance', 'npm audit', 'cve', 'package-lock', 'registry', 'vulnérabilit', 'vulnerabilit'] },
+  { id: 'perf', label: 'Performance / Lab', color: '#0891b2', keywords: ['lighthouse', 'core web vitals', 'chrome', 'lab data', 'field data', 'timing'] },
+  { id: 'infra', label: 'Infrastructure', color: '#0f766e', keywords: ['docker', 'container', 'ci', 'github actions', 'workflow', 'source maps'] },
+  { id: 'static', label: 'Static analysis', color: '#b45309', keywords: ['static', 'runtime', 'reachability', 'authenticated', 'build config', 'server actions', 'next.js non', 'router layout', 'max-files', 'not detected'] },
+  { id: 'safety', label: 'Safety model', color: '#be123c', keywords: ['pas modifié', 'proposals', 'read-only', 'destructive', 'authorized'] },
+  { id: 'general', label: 'General scope', color: '#6b7280', keywords: [] },
+];
+
+function categorizeLimitations(limitations) {
+  const grouped = LIMIT_CATS.map(() => ({ items: [] }));
+  const others = [];
+  for (const item of limitations || []) {
+    const lower = item.toLowerCase();
+    let placed = false;
+    for (let i = 0; i < LIMIT_CATS.length - 1; i++) {
+      if (LIMIT_CATS[i].keywords.some((kw) => lower.includes(kw))) {
+        grouped[i].items.push(item);
+        placed = true;
+        break;
+      }
+    }
+    if (!placed) others.push(item);
+  }
+  grouped[LIMIT_CATS.length - 1].items = others;
+  return grouped;
+}
+
+function renderLimitations() {
+  const limitations = report.limitations || [];
+  if (!limitations.length) return `<div class="limit-none">No limitations were recorded.</div>`;
+  const grouped = categorizeLimitations(limitations);
+  return grouped
+    .map((g, i) => {
+      if (!g.items.length) return "";
+      const c = LIMIT_CATS[i];
+      return `<div class="limit-group"><span class="limit-cat" style="background:${c.color}">${esc(c.label)}</span><ul class="limit-list">${g.items.map((it) => `<li>${esc(it)}</li>`).join("")}</ul></div>`;
+    })
+    .join("");
+}
+function render() {
+  const s = report.summary || {};
+  const domains = s.domains || {};
+  const counts = s.counts || {};
+  const target = report.target || {};
+  const score = Number(s.score || 0);
+  const color = scoreColor(score);
+  const domainCards = Object.entries(domains).map(([key, d]) => {
+    if (!d.assessed) {
+      return `<div class="domain na"><div class="domain-top"><span class="domain-name">${esc(d.label || key)}</span><span class="domain-score">not assessed</span></div><div class="bar"><i style="width:0%"></i></div><small>${d.checks || 0} checks</small></div>`;
+    }
+    return `<div class="domain"><div class="domain-top"><span class="domain-name">${esc(d.label || key)}</span><span class="domain-score">${d.score}</span></div><div class="bar"><i style="width:${Math.max(2, d.score)}%;background:${domainColor(d.score)}"></i></div><small>${d.findings} finding(s) · ${d.checks} check(s)</small></div>`;
+  }).join("");
+  const targetText = target.repo || target.url || "unknown target";
+  const mode = target.mode || "unknown";
+  const findings = report.findings || [];
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    <header class="topbar"><div class="wrap"><div class="brand"><span class="brand-mark">S</span> Nextray</div><div class="target">${esc(targetText)} · ${esc(mode)}</div></div></header>
+    <main class="wrap">
+      <section class="hero">
+        <div class="ring" style="--score:${score};--ring-color:${color}"><div class="ring-inner"><strong>${score}</strong><span>/ 100 · grade ${esc(s.grade || "F")}</span></div></div>
+        <div>
+          <h1>Audit report</h1>
+          <p>Evidence-based review of performance, security, architecture, clean code, SEO, accessibility, and deployment readiness.</p>
+          <div class="hero-meta">
+            <span class="chip"><strong>${findings.length}</strong> findings</span>
+            <span class="chip">Generated <strong>${esc(report.generated_at || "")}</strong></span>
+            <span class="chip">Tool <strong>${esc(report.tool || "nextray")} ${esc(report.version || "")}</strong></span>
+          </div>
+          <div class="counts">${severityOrder.map((sev) => `<div class="count ${sev}"><b>${counts[sev] || 0}</b><span>${sev}</span></div>`).join("")}</div>
+        </div>
+      </section>
+      <section class="section"><div class="section-head"><h2>Domain scores</h2><span>Unassessed domains are excluded from the overall score</span></div><div class="grid">${domainCards}</div></section>
+      ${topActions()}
+      <section class="section">
+        <div class="section-head"><h2>Findings</h2><span>Click a finding to reveal evidence and remediation</span></div>
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="Search findings, files, IDs…" aria-label="Search findings">
+          <select id="domain" aria-label="Filter by domain"><option value="all">All domains</option>${Object.entries(domains).map(([key, d]) => `<option value="${esc(key)}">${esc(d.label || key)}</option>`).join("")}</select>
+          <div class="filters">${["all", ...severityOrder].map((sev) => `<button class="filter ${sev === "all" ? "active" : ""}" data-sev="${sev}">${sev === "all" ? "All" : sev}</button>`).join("")}</div>
+        </div>
+        <div id="findings" class="finding-list" style="margin-top:12px"></div>
+      </section>
+      <section class="section"><div class="section-head"><h2>Coverage &amp; limitations</h2><span>Read this before acting on the score</span></div><div class="coverage">${renderLimitations()}</div></section>
+      <div class="footer"><span>Generated by Nextray. Findings are proposals; no source files were modified.</span><span>JSON is the source of truth for scores and IDs.</span></div>
+    </main>`;
+  renderFindings();
+  document.getElementById("search").addEventListener("input", (event) => { state.q = event.target.value.toLowerCase(); renderFindings(); });
+  document.getElementById("domain").addEventListener("change", (event) => { state.domain = event.target.value; renderFindings(); });
+  document.querySelectorAll(".filter").forEach((button) => button.addEventListener("click", () => {
+    state.severity = button.dataset.sev;
+    document.querySelectorAll(".filter").forEach((item) => item.classList.toggle("active", item === button));
+    renderFindings();
+  }));
+}
+function renderFindings() {
+  const all = report.findings || [];
+  const filtered = all.filter((finding) => {
+    if (state.severity !== "all" && finding.severity !== state.severity) return false;
+    if (state.domain !== "all" && finding.domain !== state.domain) return false;
+    if (state.q) {
+      const haystack = [finding.id, finding.title, finding.description, finding.location, finding.evidence, finding.recommendation].join(" ").toLowerCase();
+      if (!haystack.includes(state.q)) return false;
+    }
+    return true;
+  });
+  const container = document.getElementById("findings");
+  if (!filtered.length) {
+    container.innerHTML = `<div class="empty">No findings match the current filters.</div>`;
+    return;
+  }
+  container.innerHTML = filtered.map((finding) => `
+    <article class="finding ${esc(finding.severity)}">
+      <div class="finding-meta"><span class="badge ${esc(finding.severity)}">${esc(finding.severity)}</span><span class="id">${esc(finding.id)}</span><span>${esc(finding.domain)}</span><span>·</span><span>${esc(finding.confidence || "confirmed")}</span><span>·</span><span>effort ${esc(finding.effort || "M")}</span></div>
+      <h3>${esc(finding.title)}</h3>
+      <div class="finding-meta"><span>${esc(finding.location || "no location")}</span></div>
+      <p>${esc(finding.description)}</p>
+      <details>
+        <summary>Evidence, impact, and recommended fix</summary>
+        ${finding.evidence ? `<pre class="evidence">${esc(finding.evidence)}</pre>` : ""}
+        <dl class="kv">
+          ${finding.impact ? `<dt>Impact</dt><dd>${esc(finding.impact)}</dd>` : ""}
+          ${finding.recommendation ? `<dt>Fix</dt><dd>${esc(finding.recommendation)}</dd>` : ""}
+          ${finding.fix_example ? `<dt>Example</dt><dd><pre class="evidence">${esc(finding.fix_example)}</pre></dd>` : ""}
+          <dt>Source</dt><dd>${esc(finding.source || "scan")}</dd>
+        </dl>
+      </details>
+    </article>`).join("");
+}
+render();
+</script>
+</body>
+</html>

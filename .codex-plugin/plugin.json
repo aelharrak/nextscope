@@ -1,0 +1,40 @@
+{
+  "name": "nextray",
+  "version": "1.0.2",
+  "description": "Audit plugin for production Next.js applications: performance, security, architecture, clean code, SEO, accessibility, dependencies, and deployment readiness. Audits are read-only; the fix, upgrade, and fingerprint-hardening skills change code only after approval.",
+  "author": {
+    "name": "AMINE EL HARRAK"
+  },
+  "license": "MIT",
+  "keywords": [
+    "nextjs",
+    "audit",
+    "security",
+    "performance",
+    "seo",
+    "accessibility",
+    "architecture",
+    "code-review"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Nextray",
+    "shortDescription": "Audit Next.js apps for performance, security, and release readiness",
+    "longDescription": "Use Nextray to scan a repository, a deployed URL, or both. It combines white-box source evidence with black-box runtime evidence, validates findings before reporting, scores only the domains it assessed, and produces JSON, Markdown, and self-contained HTML reports with prioritized fixes.",
+    "developerName": "AMINE EL HARRAK",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Audit this Next.js application and produce an evidence-based report with prioritized fixes.",
+      "Scan this Next.js repository for security, performance, and architecture issues.",
+      "Audit this deployed Next.js URL passively and explain what URL-only checks cannot prove."
+    ],
+    "brandColor": "#0E7C75",
+    "composerIcon": "./assets/composer-icon.svg",
+    "logo": "./assets/logo.png"
+  }
+}

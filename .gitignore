@@ -1,0 +1,32 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Python (legacy)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node (only if you run Lighthouse or npm audit from this repository)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Generated reports
+audit/
+dist/
+*.nextray.json
+*.nextray.md
+*.nextray.html
+/tmp/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+/.agents/
+/.claude-plugin/
+/.codex-plugin/
+/.github/
+/.idea/

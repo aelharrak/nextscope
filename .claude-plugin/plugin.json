@@ -1,0 +1,24 @@
+{
+  "name": "nextray",
+  "version": "1.0.2",
+  "description": "Audit plugin for production Next.js applications: performance, security, architecture, clean code, SEO, accessibility, dependencies, and deployment readiness. Audits are read-only; the fix, upgrade, and fingerprint-hardening skills change code only after approval.",
+  "author": {
+    "name": "AMINE EL HARRAK"
+  },
+  "license": "MIT",
+  "keywords": [
+    "nextjs",
+    "audit",
+    "security",
+    "performance",
+    "seo",
+    "accessibility",
+    "architecture",
+    "code-review"
+  ],
+  "network": {
+    "hosts": [
+      "registry.npmjs.org"
+    ]
+  }
+}

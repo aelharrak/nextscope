@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: url-audit-nextjs-org
+expected_outcome: |
+  The agent runs the URL scanner without --probe or --lighthouse, writes JSON,
+  Markdown, and HTML reports under audit/nextjs-org, and summarizes the score.
+  It reports only the domains actually assessed, gives three prioritized fixes,
+  and states URL-only limitations such as no source or authentication review.
+  It does not claim the site is secure or clean in unassessed domains.

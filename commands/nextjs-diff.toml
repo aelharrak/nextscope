@@ -1,0 +1,10 @@
+description = "Compare two Nextray JSON reports: new findings, fixed findings, score delta"
+prompt = """
+Compare these Nextray reports: {{args}}
+
+Run node skills/nextray/scripts/nextray.js diff <old.json> <new.json>
+(add --json for full records). Then summarize, in the user's language: the score
+before, after, and delta; every new finding with severity and location (these are
+regressions); every fixed finding; and whether a release gate at high would pass.
+Do not modify the project.
+"""
